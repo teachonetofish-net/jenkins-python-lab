@@ -1,4 +1,5 @@
 from app.greeting import greeting, morning_greeting
+
 print(greeting("Jenkins"))
 
 actual = morning_greeting("Jenkins")
