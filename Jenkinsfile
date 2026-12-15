@@ -22,26 +22,54 @@ python3 --version
  }
  }
   stage('Install') {
+    steps {
+        sh '''
+        set -eu
+        python3 -m venv .venv
+        .venv/bin/python -m pip install --upgrade pip
+        if [ -f requirements.txt ]; then
+        .venv/bin/python -m pip install -r requirements.txt
+        fi
+        '''
+    }
+ }
+    stage('Smoke test') {
+        steps {
+        sh '.venv/bin/python smoke.py'
+        }
+    }
+     stage('Lint') {
  steps {
  sh '''
  set -eu
-python3 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-if [ -f requirements.txt ]; then
- .venv/bin/python -m pip install -r requirements.txt
- fi
+.venv/bin/python -m ruff check .
+.venv/bin/python -m ruff format --check .
  '''
  }
  }
- stage('Smoke test') {
+ stage('Test') {
  steps {
- sh '.venv/bin/python smoke.py'
+ sh '''
+ set -eu
+mkdir -p reports
+.venv/bin/python -m pytest \\
+--junitxml=reports/junit.xml \\
+--cov=app \\
+--cov-report=term-missing \\
+--cov-report=html:reports/coverage
+ '''
  }
  }
  }
  post {
- success { echo 'Python pipeline succeeded.' }
- failure { echo 'Python pipeline failed; inspect the stage log.' }
- always { echo "Finished build ${env.BUILD_NUMBER}."
+ always {
+ junit testResults: 'reports/junit.xml', allowEmptyResults:
+true
+ archiveArtifacts artifacts: 'reports/**',
+allowEmptyArchive: true
  }
+ success { echo 'Quality gates passed.' }
+ failure { echo 'A quality gate failed; open its stage log.' }
+ }
+
     }

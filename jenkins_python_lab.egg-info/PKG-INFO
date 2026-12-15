@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: jenkins-python-lab
+Version: 0.1.0
+Summary: A small Python project used to learn Jenkins CI
+Requires-Python: >=3.10
+Provides-Extra: dev
+Requires-Dist: pytest<9,>=8; extra == "dev"
+Requires-Dist: pytest-cov<7,>=5; extra == "dev"
+Requires-Dist: ruff<1,>=0.6; extra == "dev"
+Requires-Dist: build<2,>=1; extra == "dev"

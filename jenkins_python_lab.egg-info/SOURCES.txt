@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+app/greeting.py
+jenkins_python_lab.egg-info/PKG-INFO
+jenkins_python_lab.egg-info/SOURCES.txt
+jenkins_python_lab.egg-info/dependency_links.txt
+jenkins_python_lab.egg-info/requires.txt
+jenkins_python_lab.egg-info/top_level.txt
+tests/test_greeting.py
